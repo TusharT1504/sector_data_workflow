@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: pdfuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: pdfdb
+    ports:
+      - "5431:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pdfuser -d pdfdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://pdfuser:mypassword@db:5432/pdfdb
+      SYNC_DATABASE_URL: postgresql://pdfuser:mypassword@db:5432/pdfdb
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./pdfs:/app/pdfs
+      - ./app:/app/app
+
+volumes:
+  pgdata:

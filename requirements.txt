@@ -1,0 +1,15 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+sqlalchemy==2.0.30
+asyncpg==0.29.0
+psycopg2-binary==2.9.9
+pydantic-settings==2.2.1
+python-dotenv==1.0.1
+pdfplumber==0.11.0
+langchain==0.2.5
+langchain-groq==0.1.6
+langchain-community==0.2.5
+langsmith==0.1.77
+pyyaml==6.0.1
+alembic==1.13.1
+httpx==0.27.0
